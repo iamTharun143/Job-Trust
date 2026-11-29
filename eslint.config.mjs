@@ -5,5 +5,5 @@ import typescript from "eslint-config-next/typescript"
 export default defineConfig([
   ...webVitals,
   ...typescript,
-  globalIgnores([".next/**", ".next-build/**", "out/**", "next-env.d.ts", "playwright-report/**", "test-results/**"]),
+  globalIgnores([".next/**", ".next-*/**", "out/**", "next-env.d.ts", "playwright-report/**", "test-results/**"]),
 ])

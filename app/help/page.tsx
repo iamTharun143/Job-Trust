@@ -1,3 +1,5 @@
+import { protectedAccount } from "@/lib/auth/server"
+import { getTranslations } from "@/lib/i18n/server"
 import Link from "next/link"
 import { Building2, LockKeyhole, Wallet } from "lucide-react"
 import { PageIntro, Notice } from "@/components/layout/page"
@@ -11,28 +13,26 @@ const guidance = [
   { icon: Building2, title: "Find the vacancy yourself", text: "Use the company’s careers page and a known contact number or email. Ask them directly about the job reference and the recruiter." },
 ]
 
-export default function Page() {
+export default async function Page() {
+  await protectedAccount("/help")
+  const t = await getTranslations()
   return (
     <div className="container-narrow page-shell">
-      <PageIntro eyebrow="Safety resources" title="Job safety guide" description="Steps you can take before accepting an offer or after a suspicious request." action={<Button asChild variant="secondary"><a href="#tamil" lang="ta">தமிழ்</a></Button>} />
+      <PageIntro eyebrow={t("Safety resources")} title={t("Job safety guide")} description={t("Steps you can take before accepting an offer or after a suspicious request.")} />
       <div className="grid gap-3">
         {guidance.map(({ icon: Icon, title, text }) => <section className="panel flex gap-3 p-5" key={title}>
           <span className="icon-tile"><Icon aria-hidden /></span>
-          <div><h2 className="text-lg font-extrabold">{title}</h2><p className="mt-1.5 text-sm leading-6 text-muted-foreground">{text}</p></div>
+          <div><h2 className="text-lg font-extrabold">{t(title)}</h2><p className="mt-1.5 text-sm leading-6 text-muted-foreground">{t(text)}</p></div>
         </section>)}
-        <Notice title="If money has already been transferred" tone="warn">
-          Contact your bank or payment service promptly and keep your transaction details and messages. In India, call <a className="inline-link" href="tel:1930">1930</a> for financial cyber fraud or report it to the <a className="inline-link" href="https://cybercrime.gov.in/">National Cyber Crime Reporting Portal</a>. Check the portal for current guidance.
+        <Notice title={t("If money has already been transferred")} tone="warn">
+          {t("Contact your bank or payment service promptly and keep your transaction details and messages. In India, call 1930 for financial cyber fraud.")}
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+            <a className="inline-link" href="tel:1930">1930</a>
+            <a className="inline-link" href="https://cybercrime.gov.in/">{t("National Cyber Crime Reporting Portal")}</a>
+          </div>
+          <p className="mt-2">{t("Check the portal for current guidance.")}</p>
         </Notice>
-        <section className="panel scroll-mt-24 p-5" id="tamil" lang="ta">
-          <h2 className="text-xl font-extrabold">வேலைவாய்ப்புப் பாதுகாப்பு</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
-            <li>வேலை பெற பதிவு, பயிற்சி அல்லது வைப்புத் தொகை செலுத்த வேண்டாம்.</li>
-            <li>OTP, UPI PIN அல்லது கடவுச்சொல்லை யாரிடமும் பகிர வேண்டாம்.</li>
-            <li>நிறுவனத்தின் அதிகாரப்பூர்வ வேலைவாய்ப்புப் பக்கத்தில் காலியிடத்தைச் சரிபார்க்கவும்.</li>
-            <li>பணம் அனுப்பியிருந்தால் உடனடியாக வங்கியைத் தொடர்புகொள்ளுங்கள். இந்தியாவில் நிதி இணைய மோசடியைப் புகாரளிக்க <a className="inline-link" href="tel:1930">1930</a> எண்ணை அழைக்கலாம்.</li>
-          </ul>
-        </section>
-        <div><Button asChild><Link href="/scan">Check a job offer</Link></Button></div>
+        <div><Button asChild><Link href="/scan">{t("Check a job offer")}</Link></Button></div>
       </div>
     </div>
   )

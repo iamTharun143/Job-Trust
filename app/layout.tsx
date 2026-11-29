@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
-import "@fontsource-variable/manrope"
 import "@fontsource-variable/inter"
 import "@fontsource/ibm-plex-mono/500.css"
 import "./globals.css"
 import { Providers } from "@/components/layout/theme"
 import { SiteHeader } from "@/components/layout/site-header"
+import { LocaleProvider } from "@/components/layout/language"
+import { currentLocale } from "@/lib/i18n/server"
+import { translator } from "@/lib/i18n/messages"
 import { SiteFooter } from "@/components/layout/site-footer"
 
 export const metadata: Metadata = {
@@ -12,15 +14,19 @@ export const metadata: Metadata = {
   description: "Screen job and internship offers for warning signs before you share your details, pay a fee, or take the next step.",
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const locale = await currentLocale()
+  const t = translator(locale)
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <Providers>
-          <a className="skip-link" href="#main-content">Skip to content</a>
-          <SiteHeader />
-          <main id="main-content" className="flex-1">{children}</main>
-          <SiteFooter />
+          <LocaleProvider locale={locale}>
+            <a className="skip-link" href="#main-content">{t("Skip to content")}</a>
+            <SiteHeader />
+            <main id="main-content" className="flex-1">{children}</main>
+            <SiteFooter />
+          </LocaleProvider>
         </Providers>
       </body>
     </html>

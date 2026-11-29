@@ -4,10 +4,10 @@ export const sampleOffer = {
   recruiterEmail: "",
   website: "",
   offerUrl: "",
+  registrationConsent: false,
 }
 
-export const sampleReports = [
-  { id: "demo-fee", category: "Upfront fee", title: "A registration fee before onboarding", summary: "A message offered an internship and asked the applicant to pay a refundable registration fee to reserve a place." },
-  { id: "demo-domain", category: "Impersonation", title: "Recruiter contacted from an unrelated domain", summary: "An applicant received an offer from an email address on a domain unrelated to the company’s independently found careers site." },
-  { id: "demo-otp", category: "Sensitive information", title: "An OTP request during screening", summary: "A sender asked an applicant to forward a verification code to continue an interview process." },
-] as const
+export function isSampleOffer(input: { offer: string; companyName?: string; recruiterEmail?: string; website?: string; offerUrl?: string }) {
+  return input.offer === sampleOffer.offer && (input.companyName ?? "") === sampleOffer.companyName &&
+    !(input.recruiterEmail || input.website || input.offerUrl)
+}

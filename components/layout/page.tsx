@@ -3,14 +3,14 @@ import type { ReactNode } from "react"
 import Link from "next/link"
 
 export function PageIntro({ eyebrow, title, description, action }: {
-  eyebrow?: string; title: string; description: string; action?: ReactNode
+  eyebrow?: string; title: string; description?: string; action?: ReactNode
 }) {
   return (
-    <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
+    <header className="page-intro mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
         {eyebrow && <p className="eyebrow mb-2.5">{eyebrow}</p>}
         <h1 className="page-title">{title}</h1>
-        <p className="page-lead">{description}</p>
+        {description && <p className="page-lead">{description}</p>}
       </div>
       {action}
     </header>
@@ -33,13 +33,13 @@ export function Notice({ children, tone = "info", title }: {
 }
 
 export function EmptyState({ icon: Icon, title, description, action }: {
-  icon: LucideIcon; title: string; description: string; action?: ReactNode
+  icon: LucideIcon; title: string; description?: string; action?: ReactNode
 }) {
   return (
     <section className="panel grid justify-items-center p-7 text-center sm:p-10">
       <span className="icon-tile" aria-hidden><Icon /></span>
       <h2 className="mt-4 text-xl font-bold">{title}</h2>
-      <p className="mt-1.5 max-w-md text-sm leading-6 text-muted-foreground">{description}</p>
+      {description && <p className="mt-1.5 max-w-md text-sm leading-6 text-muted-foreground">{description}</p>}
       {action && <div className="mt-5 flex flex-wrap justify-center gap-2">{action}</div>}
     </section>
   )

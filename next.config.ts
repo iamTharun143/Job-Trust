@@ -5,6 +5,7 @@ const config: NextConfig = {
   devIndicators: false,
   turbopack: { root: process.cwd() },
   poweredByHeader: false,
+  logging: { incomingRequests: { ignore: [/^\/auth\/callback(?:[/?]|$)/u] } },
   distDir: process.env.JOBTRUST_BUILD_DIR || ".next",
   async headers() {
     return [{
@@ -14,6 +15,12 @@ const config: NextConfig = {
         { key: "X-Frame-Options", value: "DENY" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      ],
+    }, {
+      source: "/auth/callback",
+      headers: [
+        { key: "Cache-Control", value: "no-store" },
+        { key: "Referrer-Policy", value: "no-referrer" },
       ],
     }]
   },

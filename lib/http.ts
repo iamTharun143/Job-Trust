@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server"
 
+export { readBoundedJson as readJson } from "@/lib/bounded-json"
+
 export const privateHeaders = { "Cache-Control": "no-store" }
 
 export function success<T>(data: T, status = 200) {
@@ -18,31 +20,5 @@ export function acceptsOrigin(request: Request) {
     return origin === (configured ? new URL(configured).origin : new URL(request.url).origin)
   } catch {
     return false
-  }
-}
-
-export async function readJson(request: Request, byteLimit: number): Promise<unknown> {
-  if (!request.headers.get("content-type")?.startsWith("application/json")) return null
-  if (Number(request.headers.get("content-length")) > byteLimit || !request.body) return null
-  const reader = request.body.getReader()
-  const decoder = new TextDecoder()
-  let content = ""
-  let size = 0
-  try {
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      size += value.byteLength
-      if (size > byteLimit) {
-        await reader.cancel()
-        return null
-      }
-      content += decoder.decode(value, { stream: true })
-    }
-    return JSON.parse(content + decoder.decode())
-  } catch {
-    return null
-  } finally {
-    reader.releaseLock()
   }
 }

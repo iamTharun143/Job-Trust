@@ -1,0 +1,53 @@
+name: Verify JobTrust
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          JOBTRUST_BUILD_DIR: .next-build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.4.0
+      - run: npm ci
+      - run: supabase start
+      - run: supabase test db
+      - run: npx playwright install --with-deps chromium
+      - name: Configure credentials for the isolated local test stack
+        shell: bash
+        run: |
+          set -eu
+          status=$(supabase status -o json)
+          printf '%s\n' "NEXT_PUBLIC_SUPABASE_URL=$(jq -er '.API_URL' <<<"$status")" >> "$GITHUB_ENV"
+          printf '%s\n' "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$(jq -er '.PUBLISHABLE_KEY // .ANON_KEY' <<<"$status")" >> "$GITHUB_ENV"
+          printf '%s\n' "SUPABASE_SERVICE_ROLE_KEY=$(jq -er '.SECRET_KEY // .SERVICE_ROLE_KEY' <<<"$status")" >> "$GITHUB_ENV"
+          printf '%s\n' "SCAN_RESULT_SIGNING_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          printf '%s\n' "RATE_LIMIT_KEY_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: npx playwright test --config=playwright.supabase.config.ts

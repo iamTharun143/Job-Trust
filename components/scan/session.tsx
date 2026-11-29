@@ -1,9 +1,10 @@
 "use client"
 
 import { createContext, useContext, useState, type ReactNode } from "react"
-import type { ScanResult } from "@/lib/risk/engine"
+import type { AiResult } from "@/lib/ai/contracts"
+import type { ScanResult } from "@/lib/risk/types"
 
-type SessionResult = { result: ScanResult; demo: boolean }
+export type SessionResult = { result: ScanResult; ai?: AiResult; demo: boolean; saveToken: string | null; signedIn: boolean }
 const ScanContext = createContext<{ session: SessionResult | null; setSession: (value: SessionResult | null) => void } | null>(null)
 
 export function ScanSessionProvider({ children }: { children: ReactNode }) {

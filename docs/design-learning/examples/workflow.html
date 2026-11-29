@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote — Review workspace example</title>
+<style>
+  :root { color-scheme: light; --paper:#f7f3e8; --ink:#182821; --quiet:#42574a; --edge:#849084; --accent:#183d31; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.55 system-ui,sans-serif; overflow-wrap:anywhere; }
+  header, main, footer { width:min(100% - 2rem, 72rem); margin-inline:auto; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding-block:1.25rem; border-bottom:1px solid var(--edge); }
+  header strong { font:700 1.5rem Georgia,serif; }
+  a { color:var(--accent); text-underline-offset:.25em; }
+  header a { display:inline-flex; align-items:center; min-height:44px; }
+  a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+  main { display:grid; gap:clamp(2rem,6vw,6rem); padding-block:clamp(2rem,8vw,7rem); }
+  h1,h2 { font-family:Georgia,serif; line-height:1.06; margin:0; text-wrap:balance; }
+  h1 { font-size:clamp(2.8rem,6vw,4.65rem); max-width:14ch; }
+  h2 { font-size:clamp(1.85rem,3.6vw,2.7rem); }
+  p { max-width:55ch; }
+  .label { color:var(--quiet); font-weight:700; margin:0 0 1rem; }
+  .action { display:inline-block; max-width:100%; min-height:44px; padding:.55rem 1rem; background:var(--accent); color:white; border-radius:.3rem; font-weight:650; }
+  section { min-width:0; }
+  #example { background:#fffdf5; border:1px solid var(--edge); border-top:4px solid var(--accent); padding:clamp(1rem,3vw,2rem); }
+  dl { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.75rem; max-width:32rem; }
+  dt { color:var(--quiet); font-size:.9rem; }
+  dd { margin:0; font-weight:650; overflow-wrap:anywhere; }
+  summary { cursor:pointer; font-weight:650; min-height:44px; padding-block:.6rem; }
+  footer { border-top:1px solid var(--edge); padding-block:1.25rem; color:var(--quiet); }
+  @media (min-width:52rem) { main { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); align-items:start; } }
+</style>
+<header><strong>Fieldnote</strong><nav aria-label="Main"><a href="#example">Example review</a></nav></header>
+<main>
+  <section aria-labelledby="intro">
+    <p class="label">For field research teams</p>
+    <h1 id="intro">Turn field notes into decisions.</h1>
+    <p>Give reviewers one place to see the observation, its evidence, and the next action before it goes into a report.</p>
+    <a class="action" href="#example">Inspect an example review</a>
+  </section>
+  <section id="example" tabindex="-1" aria-labelledby="example-title">
+    <p class="label">Fictional product example</p>
+    <h2 id="example-title">Trail access review</h2>
+    <dl>
+      <div><dt>Observation</dt><dd>Gate closed</dd></div>
+      <div><dt>Status</dt><dd>Needs follow-up</dd></div>
+    </dl>
+    <p>A field note records a closed gate. The review retains the observation and leaves its cause open.</p>
+    <details><summary>Show the next action</summary><p>Ask the site steward to confirm whether the gate closure was temporary.</p></details>
+  </section>
+</main>
+<footer>Fieldnote is a fictional frontend pattern example.</footer>
+</html>

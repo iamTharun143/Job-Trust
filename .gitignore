@@ -10,3 +10,11 @@ next-env.d.ts
 .env*
 !.env.example
 *.log
+
+# Local Supabase CLI project/session state.
+/supabase/.temp/
+/supabase/.branches/
+
+# Generated design archives and PDF exports stay local.
+/output/*
+!/output/jobtrust-authentication/
