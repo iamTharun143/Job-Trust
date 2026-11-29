@@ -17,3 +17,18 @@ License files were checked at the pinned revisions. These files document referen
 | [vercel/shop](https://github.com/vercel/shop/tree/ed8afb2135789f21b77d01b24747c02405e50d3e) | [MIT](https://github.com/vercel/shop/blob/ed8afb2135789f21b77d01b24747c02405e50d3e/LICENSE) |
 
 If later work copies or redistributes MIT material, carry forward its applicable copyright and license text. For Apache-2.0 material, include the license, retain required notices, handle any applicable NOTICE, and identify changes as required by the source terms. Inspect each asset, font and package independently. Anthropic skills can have different per-directory licenses. Magic UI and Dashral also advertise separate commercial material. Open-source code licenses do not establish permission to reproduce a brand, service data, product imagery or premium design assets.
+
+
+## Third-party notices for JobTrust
+
+JobTrust's original source and documentation are licensed under the [MIT License](../../LICENSE). The components, icons and fonts listed here retain their upstream copyrights and terms.
+
+| Material | License and copyright notice |
+| --- | --- |
+| shadcn/ui component patterns | [MIT](../../licenses/shadcn-ui.txt) |
+| Lucide icons | [ISC and included upstream notices](../../licenses/lucide.txt) |
+| Inter | [SIL Open Font License 1.1](../../licenses/inter.txt) |
+| Manrope | [SIL Open Font License 1.1](../../licenses/manrope.txt) |
+| IBM Plex Mono | [SIL Open Font License 1.1](../../licenses/ibm-plex-mono.txt) |
+
+Other npm dependencies are resolved through [the lockfile](../../package-lock.json) and ship their own license terms.
