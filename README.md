@@ -10,27 +10,46 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
 
-[Features](#-key-features) • [Architecture](#-architecture) • [Getting started](#-getting-started) • [Verification](#-verification) • [License](#-license)
-
-![JobTrust desktop sign-in](output/jobtrust-authentication/login-configured-1440.png)
+[Live preview](https://jobtrust-aurex-preview.vercel.app/about) · [Features](#key-features) · [Architecture](#architecture) · [Getting started](#getting-started) · [Verification](#verification)
 
 </div>
 
-## 📸 Interface Preview
+![JobTrust landing page with the interactive credential illustration](docs/screenshots/about-1440.png)
 
-| Registration | Mobile sign-in |
-| :---: | :---: |
-| <img src="output/jobtrust-authentication/register-768.png" width="480" alt="JobTrust registration form"> | <img src="output/jobtrust-authentication/login-configured-dark-375.png" width="250" alt="JobTrust mobile sign-in in dark mode"> |
+## About JobTrust
 
-## ✨ Key Features
+JobTrust is a job-offer screening tool for students, internship applicants, and other job seekers. Paste a listing or recruiter message to see which parts call for a closer look. You can add the recruiter email, company website, and offer link when available to give the scanner more context. Each result shows the warning signs it found, the evidence behind them, which checks ran, and what you can verify next.
 
-- **Job and internship screening** checks offers for warning signs and explains the rule-based risk score.
-- **Company and recruiter checks** present domain, DNS and optional registration evidence. Confirm offers through an independent company contact.
-- **Optional Groq explanations** add English or Tamil analysis grounded in the scanner’s warning signs.
-- **Private scan history** lets verified users save and delete redacted results.
-- **Community reporting** lets signed-in users submit private reports and browse published, de-identified summaries.
+The Vercel preview may require Vercel sign-in. A separate JobTrust account with a confirmed email is required to use the scanner, company and recruiter checks, and community tools.
 
-## 🏛 Architecture
+## Interface preview
+
+| Private dashboard | Scan result |
+| --- | --- |
+| [![Desktop dashboard with screening totals, scan history, and activity](docs/screenshots/dashboard-1440.png)](docs/screenshots/dashboard-1440.png) | [![Scan result showing the risk index, observed warning signs and next steps](docs/screenshots/result-1440.png)](docs/screenshots/result-1440.png) |
+
+[Desktop sign-in](docs/screenshots/login-1440.png) · [Mobile registration](docs/screenshots/register-390.png) · [Mobile landing page](docs/screenshots/about-390.png) · [Mobile dashboard in dark mode](docs/screenshots/dashboard-dark-390.png)
+
+The screenshots show the running app with a fictional offer and a disposable test account. The interface uses an editorial layout, locally hosted fonts, light and dark themes, and English and Tamil UI copy. The landing page’s 3D credential has a static fallback for mobile, reduced-motion preferences, and devices without a suitable WebGL setup.
+
+## Key features
+
+| Feature | What it does |
+| --- | --- |
+| Job and internship screening | Flags patterns such as upfront fees, requests for passwords or one-time codes, pressure tactics, and suspicious link formats. Matched excerpts show why a rule fired. |
+| Company and recruiter checks | Compare recruiter and company domains and show available DNS evidence. Optional registration-date lookups cover supported domains. Confirm the recruiter and vacancy through independently obtained company contact details. |
+| Optional Groq explanation | With explicit consent, Groq expands on rule findings in English or Tamil. Only fixed observation codes and general context flags go to the provider. The rule engine calculates the score and returns an assessment if Groq is unavailable. |
+| Private workspace | Save redacted results, filter history by date or severity, inspect previous findings, and delete saved scans. The dashboard summarizes your own saved records. |
+| Community reports | Submit a private report, check its review status, and browse published de-identified summaries. Staff can review reports and record a moderation decision. |
+
+## How to read a result
+
+1. Review the risk index alongside the evidence coverage. The index ranges from 0 to 100 when there is enough input to score, and the result can show **Insufficient evidence** when inputs are too limited.
+2. Inspect the matched excerpts and check statuses. A clear request for payment or credentials can raise the minimum score to 50. Tamil scoring covers selected tested phrases.
+3. Follow the recommended checks using a company career page or contact details you find independently. A low score provides limited evidence, and a high score signals caution without establishing fraud.
+4. Save a redacted result to your private history or submit a report if you want the moderation team to review it.
+
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -38,6 +57,7 @@ flowchart LR
     Next --> Engine["Versioned risk rules and privacy filters"]
     Next --> Domain["DNS and optional registry RDAP"]
     Next --> Auth["Supabase Auth"]
+    Engine --> Groq["Groq API with consent and fixed observation codes"]
     Next --> API["Supabase PostgREST"]
     API --> DB["PostgreSQL RLS and scoped SQL functions"]
 ```
@@ -66,7 +86,7 @@ Submitted offer text goes to the scanner request and is dropped after analysis. 
 | Layer | Technology |
 | --- | --- |
 | Application | Next.js App Router, React, TypeScript |
-| Interface | Tailwind CSS, shadcn/ui patterns, Radix UI, Lucide |
+| Interface | Tailwind CSS, shadcn/ui patterns, Radix UI, Lucide, Motion, React Three Fiber |
 | Authentication and data | Supabase Auth, PostgreSQL, row-level security |
 | Optional explanations | Groq SDK with Zod validation |
 | Verification | Vitest, Playwright, pgTAP, GitHub Actions |
@@ -79,7 +99,7 @@ Submitted offer text goes to the scanner request and is dropped after analysis. 
 | Verified user | Scanner, domain checks, own scan history and reports, published community summaries |
 | Moderator or administrator | Review reports and manage summaries through the moderation queue |
 
-## 🏁 Getting Started
+## Getting started
 
 Install Node.js 24, npm and Git. Docker is needed to run a local Supabase stack.
 
@@ -172,7 +192,7 @@ npx.cmd playwright test --config=playwright.groq.config.ts
 
 Use `JOBTRUST_APP_ENV_FILE` to load configuration from a specific file. Stop any existing dev server on port 3000 before running the live suite.
 
-## 🧪 Verification
+## Verification
 
 ```powershell
 npm.cmd run lint
@@ -197,6 +217,10 @@ The connected suite creates and deletes fictional accounts, briefly publishes a 
 2. Under **Authentication → URL Configuration**, add `http://localhost:3000/auth/callback` and `http://localhost:3000/auth/callback?flow=recovery` to the Redirect URLs. Keep email confirmation enabled. Use the exact origin shown by the running app.
 3. In JobTrust, select **Create an account**, register with the test inbox, and open the confirmation link in the same browser that requested it. Confirm that JobTrust opens the dashboard.
 4. Sign out. Select **Forgot your password?**, request a link for the test inbox, and open it in the same browser. Set a different password, sign out, and confirm that the new password signs in while the old one is rejected. Keep confirmation and recovery links private.
+
+### Release verification status
+
+The editorial redesign passed the production build, ESLint, TypeScript, 34 Vitest tests, 10 Playwright regression tests and two hosted Supabase tests for private access, moderation and shared rate limiting. Browser checks also covered the responsive layout, selected axe accessibility rules, and the WebGL fallback. Complete hosted email confirmation and recovery, the formal local policy suite, and the full live Groq regression before release sign-off. [Design report](DESIGN_REPORT.md)
 
 ## 🚦 Deployment
 

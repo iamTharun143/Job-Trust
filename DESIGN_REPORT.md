@@ -1,6 +1,6 @@
 # JobTrust frontend redesign
 
-The historical screenshot captures referenced here are retained in the local project archive. Current authentication screenshots are included in the [authentication report](AUTHENTICATION_REPORT.md).
+The [README gallery](README.md#interface-preview) shows the current interface. The [authentication report](AUTHENTICATION_REPORT.md) and local project archive retain earlier captures.
 
 ## Editorial redesign
 
@@ -8,11 +8,11 @@ The landing page now pairs an asymmetric headline with an original, pointer-resp
 
 Warm stone, deep ink and emerald tie the public site to the account pages, workspace and findings. Instrument Serif, DM Sans and JetBrains Mono are served locally. The results emphasize evidence, uncertainty and next steps. The scanner and protected pages use the existing account, data and submission flows. [Design system](DESIGN.md)
 
-| View | Local captures |
+| View | Captures |
 | --- | --- |
-| Landing before and after | [Previous desktop](output/jobtrust-midnight/after/landing-1440.png), [editorial desktop](output/editorial-redesign/about-1440.png), [full editorial page](output/editorial-redesign/about-full.png) |
-| Smaller screens | [1024 px](output/editorial-redesign/about-1024.png), [768 px](output/editorial-redesign/about-768.png), [390 px](output/editorial-redesign/about-390.png), [375 px](output/editorial-redesign/about-375.png) |
-| Account and workspace | [Sign-in](output/editorial-redesign/login-1440.png), [registration](output/editorial-redesign/register-390.png), [dashboard](output/editorial-redesign/dashboard-1440.png), [mobile dashboard in dark mode](output/editorial-redesign/dashboard-dark-390.png), [scan result](output/editorial-redesign/result-1440.png) |
+| Landing before and after | [Previous desktop](output/jobtrust-midnight/after/landing-1440.png), [editorial desktop](docs/screenshots/about-1440.png), [full editorial page](output/editorial-redesign/about-full.png) |
+| Smaller screens | [1024 px](output/editorial-redesign/about-1024.png), [768 px](output/editorial-redesign/about-768.png), [390 px](docs/screenshots/about-390.png), [375 px](output/editorial-redesign/about-375.png) |
+| Account and workspace | [Sign-in](docs/screenshots/login-1440.png), [registration](docs/screenshots/register-390.png), [dashboard](docs/screenshots/dashboard-1440.png), [mobile dashboard in dark mode](docs/screenshots/dashboard-dark-390.png), [scan result](docs/screenshots/result-1440.png) |
 
 The desktop scene loads once it enters the viewport on eligible devices. Mobile, reduced-motion, unsupported WebGL and lower-power devices get the static credential. The Edge audit confirmed the desktop canvas with software WebGL and the static fallback on tablet and phone. The canvas stopped offscreen and rendered again when scrolled back into view. It also caught overflow in Tamil display type at 390 px, which passed after adjusting the type and wrapping. Physical device frame rates and screen-reader use remain unmeasured.
 
