@@ -16,9 +16,9 @@ const products = [
 export function ProductPreview() {
   const t = useTranslations()
   return (
-    <Tabs.Root defaultValue="scanner" className="product-preview" id="product">
+    <Tabs.Root defaultValue="scanner" className="product-preview">
       <div className="preview-chrome">
-        <div className="preview-dots" aria-hidden><i /><i /><i /></div>
+
         <span className="preview-address"><ShieldCheck size={13} aria-hidden />JobTrust</span>
         <span className="preview-label">{t("Fictional example")}</span>
       </div>

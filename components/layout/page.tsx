@@ -2,13 +2,12 @@ import { AlertTriangle, Info, LoaderCircle, type LucideIcon } from "lucide-react
 import type { ReactNode } from "react"
 import Link from "next/link"
 
-export function PageIntro({ eyebrow, title, description, action }: {
-  eyebrow?: string; title: string; description?: string; action?: ReactNode
+export function PageIntro({ title, description, action }: {
+  title: string; description?: string; action?: ReactNode
 }) {
   return (
     <header className="page-intro mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
-        {eyebrow && <p className="eyebrow mb-2.5">{eyebrow}</p>}
         <h1 className="page-title">{title}</h1>
         {description && <p className="page-lead">{description}</p>}
       </div>
@@ -36,7 +35,7 @@ export function EmptyState({ icon: Icon, title, description, action }: {
   icon: LucideIcon; title: string; description?: string; action?: ReactNode
 }) {
   return (
-    <section className="panel grid justify-items-center p-7 text-center sm:p-10">
+    <section className="panel editorial-empty grid justify-items-start p-7 sm:p-10">
       <span className="icon-tile" aria-hidden><Icon /></span>
       <h2 className="mt-4 text-xl font-bold">{title}</h2>
       {description && <p className="mt-1.5 max-w-md text-sm leading-6 text-muted-foreground">{description}</p>}

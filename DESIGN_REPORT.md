@@ -2,9 +2,35 @@
 
 The historical screenshot captures referenced here are retained in the local project archive. Current authentication screenshots are included in the [authentication report](AUTHENTICATION_REPORT.md).
 
-## Midnight redesign
+## Editorial redesign
 
-The latest visual checkpoint is `f0a7f07935ce3b55432433b31bc782c2b9a41907` at `checkpoint/jobtrust-before-midnight`. It was made before editing the current design.
+The landing page now pairs an asymmetric headline with an original, pointer-responsive credential rendered in React Three Fiber. The previous midnight landing centered its headline over a purple grid and preview. The new page puts the scan action and confirmed-email requirement first, then shows a labeled fictional example and explains how to check an offer independently.
+
+Warm stone, deep ink and emerald tie the public site to the account pages, workspace and findings. Instrument Serif, DM Sans and JetBrains Mono are served locally. The results emphasize evidence, uncertainty and next steps. The scanner and protected pages use the existing account, data and submission flows. [Design system](DESIGN.md)
+
+| View | Local captures |
+| --- | --- |
+| Landing before and after | [Previous desktop](output/jobtrust-midnight/after/landing-1440.png), [editorial desktop](output/editorial-redesign/about-1440.png), [full editorial page](output/editorial-redesign/about-full.png) |
+| Smaller screens | [1024 px](output/editorial-redesign/about-1024.png), [768 px](output/editorial-redesign/about-768.png), [390 px](output/editorial-redesign/about-390.png), [375 px](output/editorial-redesign/about-375.png) |
+| Account and workspace | [Sign-in](output/editorial-redesign/login-1440.png), [registration](output/editorial-redesign/register-390.png), [dashboard](output/editorial-redesign/dashboard-1440.png), [mobile dashboard in dark mode](output/editorial-redesign/dashboard-dark-390.png), [scan result](output/editorial-redesign/result-1440.png) |
+
+The desktop scene loads once it enters the viewport on eligible devices. Mobile, reduced-motion, unsupported WebGL and lower-power devices get the static credential. The Edge audit confirmed the desktop canvas with software WebGL and the static fallback on tablet and phone. The canvas stopped offscreen and rendered again when scrolled back into view. It also caught overflow in Tamil display type at 390 px, which passed after adjusting the type and wrapping. Physical device frame rates and screen-reader use remain unmeasured.
+
+### Verification
+
+| Check | Result |
+| --- | --- |
+| Production build, lint and TypeScript | Passed. The optimized build generated 31 pages. |
+| Unit and public browser regression | 34 Vitest tests and 10 Playwright tests passed. The Playwright suite includes auth protections, recovery link handling, language and theme persistence, and four-width responsive checks. |
+| Browser visual audit | Edge rendered the landing, registration and workspace with no overflow in the checked views. The selected axe A/AA checks passed on the landing, sign-in and dashboard. The audit exercised keyboard dismissal of mobile navigation, preview tabs, the FAQ, theme switching and the private scan-and-save workflow. |
+| Hosted Supabase | Two tests passed for ownership, private sessions, moderation and concurrent shared limits. The email test requires local Mailpit and skipped for the hosted target. Disposable test accounts were removed. |
+| Live Groq | Direct model and structured-completion probes returned HTTP 200. The hosted-app Playwright test exercised the AI explanation for an English sample, then received the rule-based fallback on another sample. Reliable completion of the full English and Tamil live suite remains open. |
+
+Hosted email delivery and recovery, the formal local Supabase policy suite, and live Groq regression remain release checks. See [TASKS.md](TASKS.md).
+
+## Midnight redesign (previous iteration)
+
+The visual checkpoint for that iteration is `f0a7f07935ce3b55432433b31bc782c2b9a41907` at `checkpoint/jobtrust-before-midnight`. It was made before editing the current design.
 
 The first three supplied screenshots guided the midnight landing, light analytics workspace, and risk assessment. The additional screenshots informed whitespace, risk breakdowns, and concise result sections. JobTrust uses its own logo, copy, local components and data. The preview’s examples are labeled like the existing fictional offer.
 

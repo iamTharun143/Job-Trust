@@ -16,8 +16,8 @@ export default async function Page() {
   const { user } = await protectedAccount("/settings")
   return (
     <Workspace>
-      <PageIntro eyebrow={t("My workspace")} title={t("Settings")} description={t("Manage appearance, account access and privacy information.")} />
-      <div className="grid min-w-0 gap-4 min-[1200px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <PageIntro title={t("Settings")} description={t("Manage appearance, account access and privacy information.")} />
+      <div className="settings-ledger grid min-w-0 gap-4 min-[1200px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <section id="theme" className="panel p-5 sm:p-6"><ThemeSettings /></section>
         <section id="language" className="panel flex flex-wrap items-start justify-between gap-3 p-5 sm:p-6"><h2 className="text-xl font-extrabold">{t("Language")}</h2><LanguageToggle /></section>
         <div className="grid min-w-0 gap-4 min-[1200px]:col-span-2">

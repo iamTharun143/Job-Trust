@@ -18,7 +18,7 @@ export default async function Page() {
   const t = await getTranslations()
   return (
     <div className="container-narrow page-shell">
-      <PageIntro eyebrow={t("Safety resources")} title={t("Job safety guide")} description={t("Steps you can take before accepting an offer or after a suspicious request.")} />
+      <PageIntro title={t("Job safety guide")} description={t("Steps you can take before accepting an offer or after a suspicious request.")} />
       <div className="grid gap-3">
         {guidance.map(({ icon: Icon, title, text }) => <section className="panel flex gap-3 p-5" key={title}>
           <span className="icon-tile"><Icon aria-hidden /></span>

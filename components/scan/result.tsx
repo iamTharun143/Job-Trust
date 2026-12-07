@@ -39,7 +39,7 @@ export function ResultView({ restored }: { restored?: SessionResult }) {
   if (!session) {
     return (
       <div className="container-page page-shell">
-        <PageIntro eyebrow={t("Offer screening")} title={t("Scan result")} description={t("Results are available during the current scan session.")} />
+        <PageIntro title={t("Scan result")} description={t("Results are available during the current scan session.")} />
         <EmptyState icon={FileSearch} title={t("No active result")} description={t("Run a scan to see an assessment. Save a result to keep it in your private history.")} action={<Button asChild><Link href="/scan">{t("Start a scan")}</Link></Button>} />
       </div>
     )
@@ -65,7 +65,7 @@ export function ResultView({ restored }: { restored?: SessionResult }) {
 
   return (
     <div className="container-page page-shell">
-      <PageIntro eyebrow={t("Offer screening")} title={t("Scan result")} description={t("Review the evidence and follow up through independently verified channels.")} action={<Button asChild variant="secondary"><Link href="/scan">{t("Start a new scan")}</Link></Button>} />
+      <PageIntro title={t("Scan result")} description={t("Review the evidence and follow up through independently verified channels.")} action={<Button asChild variant="secondary"><Link href="/scan">{t("Start a new scan")}</Link></Button>} />
       <div className="tool-layout fade-in">
         <div className="grid min-w-0 gap-4">
           {demo && <Notice title={t("Fictional sample")}>{t("This assessment comes from the sample offer.")}</Notice>}
@@ -93,7 +93,7 @@ export function ResultView({ restored }: { restored?: SessionResult }) {
             {result.override && <p className="mt-2 text-sm leading-6 text-muted-foreground">{t("A clear payment or credential request sets a minimum index of 50.")}</p>}
           </section>
           <AiExplanation result={ai} findings={result.findings} />
-          <section className="panel p-5 sm:p-6">
+          <section className="panel evidence-sheet p-5 sm:p-6">
             <h2 className="text-xl font-extrabold">{t("Observed warning signs")}</h2>
             {result.findings.length ? (
               <ul className="mt-2 divide-y divide-border">
@@ -101,7 +101,7 @@ export function ResultView({ restored }: { restored?: SessionResult }) {
                   <li key={id} className="grid min-w-0 gap-2 py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-2"><h3 className="font-bold">{t(title)}</h3><span className="badge" data-tone="warn">+{points} {t("rule points")}</span></div>
                     <p className="text-sm leading-6 text-muted-foreground">{t(explanation)}</p>
-                    <p className="break-words rounded-lg bg-muted px-3 py-2 font-mono text-[13px]">{evidence}</p>
+                    <p className="evidence-quote break-words bg-muted px-3 py-2 font-mono text-[13px]">{evidence}</p>
                     <p className="text-sm leading-6 text-muted-foreground">{t(action)}</p>
                   </li>
                 ))}

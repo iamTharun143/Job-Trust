@@ -1,18 +1,19 @@
 import { getTranslations } from "@/lib/i18n/server"
 import Link from "next/link"
 import {
-  ArrowUpRight, Building2, ClipboardPaste, Eye, FileSearch, Fingerprint, LockKeyhole,
-  MailCheck, MessageSquareWarning, ScanLine, ShieldCheck, Sparkles,
+  ArrowRight, ArrowUpRight, Building2, Fingerprint, MailCheck, MessageSquareWarning, ScanLine,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
+import { Credential } from "@/components/editorial/credential"
+import { Opening } from "@/components/editorial/opening"
 import { ProductPreview } from "@/components/layout/product-preview"
 
 const steps = [
-  { icon: ClipboardPaste, title: "Paste the offer", description: "Use the text from a job posting, internship email or recruiter message. Add a company domain if you have one." },
-  { icon: FileSearch, title: "Review the evidence", description: "See the warning signs the scanner found, why each one matters, and which checks could be performed." },
-  { icon: ShieldCheck, title: "Decide what to do next", description: "Use the checklist to verify the vacancy independently before responding, paying or sharing personal information." },
+  { title: "Paste the offer", description: "Use the text from a job posting, internship email or recruiter message. Add a company domain if you have one." },
+  { title: "Review the evidence", description: "See the warning signs the scanner found, why each one matters, and which checks could be performed." },
+  { title: "Decide what to do next", description: "Use the checklist to verify the vacancy independently before responding, paying or sharing personal information." },
 ]
 
 const tools = [
@@ -32,77 +33,78 @@ const questions = [
 export default async function Home() {
   const t = await getTranslations()
   return (
-    <>
-      <section className="midnight-hero">
-        <div className="container-page">
-          <div className="midnight-copy">
-            <p className="eyebrow">{t("Job & internship safety")}</p>
-            <h1>{t("Verify before you apply.")}</h1>
-            <p className="midnight-tagline">{t("Detect scams. Protect your career.")}</p>
-            <p className="midnight-description">{t("Analyze suspicious job offers, verify recruiter information and identify employment scam warning signs before taking your next career step.")}</p>
-            <div className="midnight-actions">
-              <Button asChild size="lg"><a href="/scan"><ScanLine aria-hidden />{t("Scan a Job Offer")}</a></Button>
-              <Button asChild size="lg" variant="secondary"><Link href="#product">{t("Explore JobTrust")}</Link></Button>
-            </div>
+    <div className="editorial-home">
+      <section className="container-page editorial-hero">
+        <Opening
+          title={t("Verify before you apply.")}
+          description={t("Check job offers and recruiter messages for warning signs before you share personal details or pay a fee.")}
+          actions={<>
+            <Button asChild size="lg"><a href="/scan">{t("Scan a Job Offer")}<ArrowUpRight aria-hidden /></a></Button>
+            <Link className="editorial-text-link" href="#product">{t("See how a scan works")}<ArrowRight size={16} aria-hidden /></Link>
+          </>}
+          note={t("A confirmed email is required to scan.")}
+        />
+        <Credential />
+      </section>
+
+      <section id="product" className="editorial-example" aria-labelledby="example-heading">
+        <div className="container-page editorial-split">
+          <div className="editorial-sticky">
+            <h2 id="example-heading" className="editorial-title">{t("What a scan can show")}</h2>
+            <p>{t("See the evidence behind a warning and decide what to verify next.")}</p>
           </div>
           <ProductPreview />
         </div>
       </section>
 
-      <div className="assurance">
-        <div className="container-page assurance-row">
-          <div><LockKeyhole aria-hidden />{t("Private scans")}</div>
-          <div><Eye aria-hidden />{t("Evidence you can read")}</div>
-          <div><ShieldCheck aria-hidden />{t("No account required")}</div>
-        </div>
-      </div>
-
-      <section className="container-page section-space" aria-labelledby="how-heading">
-        <h2 id="how-heading" className="section-title">{t("From offer to informed decision")}</h2>
-        <p className="section-lead">{t("A quick way to spot pressure tactics and know which details to verify for yourself.")}</p>
-        <div className="how-grid">
-          {steps.map(({ icon: Icon, title, description }) => (
-            <article key={title} className="how-card">
-              <span className="icon-tile"><Icon aria-hidden /></span>
-              <h3 className="mt-3.5 text-lg font-extrabold">{t(title)}</h3>
-              <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{t(description)}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y border-border bg-muted/55" aria-labelledby="tools-heading">
-        <div className="container-page section-space grid gap-7 lg:grid-cols-[.76fr_1.24fr]">
-          <div>
-            <h2 id="tools-heading" className="section-title">{t("Check the details that matter")}</h2>
-            <p className="section-lead">{t("Follow up on a suspicious offer with a domain check, community examples or practical safety guidance.")}</p>
-          </div>
-          <div className="tool-grid">
-            {tools.map(({ href, icon: Icon, title, description }) => (
-              <Link key={href} href={href} className="tool-link">
-                <span className="icon-tile"><Icon aria-hidden /></span>
-                <div><h3 className="font-bold">{t(title)}</h3><p className="mt-1.5 text-sm leading-5 text-muted-foreground">{t(description)}</p></div>
-                <ArrowUpRight size={17} aria-hidden />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="intelligence" className="container-page section-space intelligence-band" aria-labelledby="intelligence-heading">
+      <section className="container-page editorial-section editorial-split" aria-labelledby="how-heading">
         <div>
-          <span className="icon-tile"><Sparkles aria-hidden /></span>
-          <h2 id="intelligence-heading" className="section-title mt-4">{t("Scam Intelligence")}</h2>
-          <p className="section-lead">{t("Look for requests to pay fees, share credentials or respond before you can verify an offer.")}</p>
+          <h2 id="how-heading" className="editorial-title">{t("From offer to informed decision")}</h2>
+          <p>{t("A quick way to spot pressure tactics and know which details to verify for yourself.")}</p>
         </div>
-        <div className="intelligence-list">
+        <ol className="editorial-ledger">
+          {steps.map(({ title, description }, index) => (
+            <li key={title}>
+              <span aria-hidden className="editorial-step">{String(index + 1).padStart(2, "0")}</span>
+              <div><h3>{t(title)}</h3><p>{t(description)}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="editorial-tools" aria-labelledby="tools-heading">
+        <div className="container-page editorial-section editorial-split">
+          <div>
+            <h2 id="tools-heading" className="editorial-title">{t("Check the details that matter")}</h2>
+            <p>{t("Follow up on a suspicious offer with a domain check, community examples or practical safety guidance.")}</p>
+          </div>
+          <ul className="editorial-directory">
+            {tools.map(({ href, icon: Icon, title, description }) => (
+              <li key={href}>
+                <Link href={href}>
+                  <Icon size={19} aria-hidden />
+                  <div><h3>{t(title)}</h3><p>{t(description)}</p></div>
+                  <ArrowUpRight size={16} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="intelligence" className="container-page editorial-section editorial-split" aria-labelledby="intelligence-heading">
+        <div>
+          <h2 id="intelligence-heading" className="editorial-title">{t("Scam Intelligence")}</h2>
+          <p>{t("Look for requests to pay fees, share credentials or respond before you can verify an offer.")}</p>
+        </div>
+        <div className="editorial-details">
           <section><h3>{t("AI-powered analysis")}</h3><p>{t("With your permission, Groq explains flagged patterns using limited scan signals.")}</p></section>
           <section><h3>{t("Privacy and security")}</h3><p>{t("Original offer text is excluded from saved scan history.")}</p><Link href="/privacy" className="inline-link">{t("Read the privacy notice")}</Link></section>
         </div>
       </section>
 
-      <section className="container-page section-space grid gap-6 lg:grid-cols-[.76fr_1.24fr]" aria-labelledby="faq-heading">
-        <div><h2 id="faq-heading" className="section-title">{t("Common questions")}</h2><p className="section-lead">{t("What the checks can tell you and where to turn for help.")}</p></div>
+      <section className="container-page editorial-section editorial-split editorial-faq" aria-labelledby="faq-heading">
+        <div><h2 id="faq-heading" className="editorial-title">{t("Common questions")}</h2><p>{t("What the checks can tell you and where to turn for help.")}</p></div>
         <Accordion type="single" collapsible className="divide-y divide-border border-y border-border">
           {questions.map(({ title, content }, index) => (
             <AccordionItem key={title} value={String(index)}>
@@ -111,12 +113,13 @@ export default async function Home() {
           ))}
         </Accordion>
       </section>
-      <div className="container-page mb-14">
-        <section className="home-footer-cta">
-          <div><h2 className="text-2xl font-extrabold sm:text-3xl">{t("Have an offer you want to check?")}</h2><p className="mt-2 max-w-lg text-sm text-[#d5e2f8]">{t("Paste the message to see what deserves a closer look.")}</p></div>
-          <Button asChild variant="inverse" size="lg"><Link href="/scan"><ScanLine aria-hidden />{t("Check a job offer")}</Link></Button>
-        </section>
-      </div>
-    </>
+
+      <section className="editorial-close">
+        <div className="container-page">
+          <h2 className="editorial-title">{t("Have an offer you want to check?")}</h2>
+          <Button asChild size="lg"><Link href="/scan"><ScanLine aria-hidden />{t("Check a job offer")}</Link></Button>
+        </div>
+      </section>
+    </div>
   )
 }

@@ -93,6 +93,17 @@ test("uses real Supabase sessions, owner permissions, and transactional moderati
     expect((await guest.request.get(scanPath)).status()).toBe(401)
     await page.goto("/dashboard")
     await expect(page.getByRole("link", { name: /High risk/ })).toBeVisible()
+    const initialViewport = page.viewportSize()
+    if (initialViewport) {
+      for (const width of [768, 390]) {
+        await page.setViewportSize({ width, height: initialViewport.height })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+        const history = page.getByRole("table", { name: "Scan history" })
+        await expect(history.getByText("50 / 100")).toBeVisible()
+        await expect(history.getByRole("button", { name: "Delete scan" })).toBeVisible()
+      }
+      await page.setViewportSize(initialViewport)
+    }
 
     if (liveGroq) {
       await page.goto("/scan")

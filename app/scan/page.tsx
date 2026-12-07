@@ -14,7 +14,7 @@ export default async function ScanPage({ searchParams }: { searchParams: Promise
   const { example } = await searchParams
   return (
     <div className="container-page page-shell">
-      <PageIntro eyebrow={t("Offer screening")} title={t("Scan a job offer")} description={t("Paste a job description, internship email or recruiter message to check for common warning signs.")} />
+      <PageIntro title={t("Scan a job offer")} description={t("Paste a job description, internship email or recruiter message to check for common warning signs.")} />
       <div className="tool-layout">
         <ScannerForm initialDemo={example === "1"} locale={await currentLocale()} />
         <aside className="grid gap-4">

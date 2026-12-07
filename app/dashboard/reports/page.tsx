@@ -22,7 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
 
   return (
     <Workspace>
-      <PageIntro eyebrow={t("My workspace")} title={t("My reports")} description={t("Track review status and withdraw your reports.")} action={account && <Button asChild><Link href="/reports/new">{t("Report an offer")}</Link></Button>} />
+      <PageIntro title={t("My reports")} description={t("Track review status and withdraw your reports.")} action={account && <Button asChild><Link href="/reports/new">{t("Report an offer")}</Link></Button>} />
       {!account && <EmptyState icon={MessageSquareWarning} title={t("Your reports are unavailable")} description={t("Connect Supabase to use real account features.")} />}
       {result?.error && <Notice title={t("Your reports are unavailable")}>{t("Try again in a moment.")}</Notice>}
       {result?.data && (

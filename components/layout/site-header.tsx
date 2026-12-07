@@ -33,7 +33,7 @@ export function SiteHeader() {
   const current = (href: string) => pathname === href || pathname.startsWith(href + "/") ? "page" : undefined
 
   return (
-    <header className={`site-header sticky top-0 z-40 border-b border-border bg-card${home ? " site-header-midnight" : ""}`}>
+    <header className={`site-header sticky top-0 z-40 border-b border-border bg-card${home ? " site-header-editorial" : ""}`}>
       <div className="container-page flex min-h-[70px] items-center justify-between gap-4">
         <Link href="/" className="wordmark inline-flex shrink-0 items-center gap-2.5" aria-label={t("JobTrust home")}>
           <span className="wordmark-mark"><ShieldCheck size={21} strokeWidth={2.1} aria-hidden /></span>
@@ -47,7 +47,7 @@ export function SiteHeader() {
           <ThemeToggle />
           {home && <Button asChild variant="ghost" className="site-sign-in hidden sm:inline-flex"><Link href="/login">{t("Sign in")}</Link></Button>}
           {!auth && <>
-          <Button asChild className="hidden sm:inline-flex"><Link href="/scan">{t(home ? "Scan for Free" : "Scan an offer")}</Link></Button>
+          <Button asChild className="hidden sm:inline-flex"><Link href="/scan">{t("Scan an offer")}</Link></Button>
           <Dialog.Root>
             <Dialog.Trigger asChild>
               <Button variant="secondary" size="icon" className="site-nav-trigger xl:hidden" aria-label={t("Open navigation")}><Menu aria-hidden /></Button>
@@ -60,7 +60,7 @@ export function SiteHeader() {
                   <Dialog.Close asChild><Button variant="ghost" size="icon" aria-label={t("Close navigation")}><X aria-hidden /></Button></Dialog.Close>
                 </div>
                 <nav aria-label={t("Mobile navigation")} className="grid gap-1">
-                  {[...navLinks, ...(home ? [{href: "/scan", label: "Scan for Free"}, {href: "/dashboard", label: "Dashboard"}] : []), {href: "/recruiter", label: "Recruiter checker"}, ...(!home ? [{href: "/help", label: "Safety guide"}] : []), ...(home ? [{href: "/login", label: "Sign in"}] : [{href: "/settings", label: "Settings"}])].map(({ href, label }) =>
+                  {[...navLinks, ...(home ? [{href: "/scan", label: "Scan an offer"}, {href: "/dashboard", label: "Dashboard"}] : []), {href: "/recruiter", label: "Recruiter checker"}, ...(!home ? [{href: "/help", label: "Safety guide"}] : []), ...(home ? [{href: "/login", label: "Sign in"}] : [{href: "/settings", label: "Settings"}])].map(({ href, label }) =>
                     <Dialog.Close key={href} asChild><Link href={href} className="nav-link flex min-h-11 items-center" aria-current={current(href)}>{t(label)}</Link></Dialog.Close>
                   )}
                 </nav>

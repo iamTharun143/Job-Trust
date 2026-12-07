@@ -29,13 +29,13 @@ const highlights = [
 function ShieldIllustration() {
   return (
     <svg aria-hidden="true" className="auth-illustration" viewBox="0 0 420 172" fill="none">
-      <path d="M26 86h368M210 12v148M64 34h292M64 138h292" stroke="#60558f" opacity=".4" strokeDasharray="3 7" />
-      <path d="M92 86l47-51h142l47 51-47 51H139l-47-51Z" stroke="#4b4277" />
-      <path d="M139 35v102m142-102v102" stroke="#4b4277" />
-      <path d="M210 27c-16 11-31 16-51 20v36c0 38 20 55 51 67 31-12 51-29 51-67V47c-20-4-35-9-51-20Z" fill="#181332" stroke="#a697fc" strokeWidth="2" />
-      <path d="M210 44c-12 7-23 11-36 14v25c0 27 13 40 36 50 23-10 36-23 36-50V58c-13-3-24-7-36-14Z" stroke="#6855b8" />
-      <path className="auth-shield-check" d="m194 87 11 11 22-24" stroke="#c1b4ff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="92" cy="86" r="4" fill="#a697fc" /><circle cx="328" cy="86" r="4" fill="#a697fc" />
+      <path d="M26 86h368M210 12v148M64 34h292M64 138h292" stroke="#6a8779" opacity=".4" strokeDasharray="3 7" />
+      <path d="M92 86l47-51h142l47 51-47 51H139l-47-51Z" stroke="#4f7261" />
+      <path d="M139 35v102m142-102v102" stroke="#4f7261" />
+      <path d="M210 27c-16 11-31 16-51 20v36c0 38 20 55 51 67 31-12 51-29 51-67V47c-20-4-35-9-51-20Z" fill="#213b32" stroke="#9bd4b6" strokeWidth="2" />
+      <path d="M210 44c-12 7-23 11-36 14v25c0 27 13 40 36 50 23-10 36-23 36-50V58c-13-3-24-7-36-14Z" stroke="#669181" />
+      <path className="auth-shield-check" d="m194 87 11 11 22-24" stroke="#b6e7ce" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="92" cy="86" r="4" fill="#9bd4b6" /><circle cx="328" cy="86" r="4" fill="#9bd4b6" />
     </svg>
   )
 }
@@ -52,8 +52,8 @@ export async function AccountPage({ mode, callbackFailed, next, sessionExpired }
       <aside className="auth-brand">
         <div className="auth-brand-inner">
           <div className="auth-brand-signature"><ShieldCheck aria-hidden="true" className="auth-brand-mark" /> JobTrust</div>
-          <p className="auth-brand-title">{t("Your career deserves protection.")}</p>
-          <p className="auth-brand-description">{t("Identify suspicious job offers, uncover recruitment scams and make informed career decisions with JobTrust.")}</p>
+          <p className="auth-brand-title">{t("Take a closer look before you say yes.")}</p>
+          <p className="auth-brand-description">{t("Review job offers, internship emails and recruiter messages in your private workspace.")}</p>
           <ShieldIllustration />
           <ul className="auth-highlights">{highlights.map(([Icon, label]) => <li key={label}><Icon size={17} aria-hidden="true" />{t(label)}</li>)}</ul>
         </div>

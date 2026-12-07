@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
   return (
     <Workspace>
-      <PageIntro eyebrow={t("My workspace")} title={t("Saved scan")} action={<Button asChild variant="secondary"><Link href="/dashboard">{t("Back to dashboard")}</Link></Button>} />
+      <PageIntro title={t("Saved scan")} action={<Button asChild variant="secondary"><Link href="/dashboard">{t("Back to dashboard")}</Link></Button>} />
       {!account && <EmptyState icon={LockKeyhole} title={t("Saved scan unavailable")} description={t("Connect Supabase to use real account features.")} />}
       {result?.error && <Notice title={t("Saved scan unavailable")}>{t("Try opening it again in a moment.")}</Notice>}
       {scan && (

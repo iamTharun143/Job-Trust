@@ -164,3 +164,20 @@ See [AUTHENTICATION_REPORT.md](AUTHENTICATION_REPORT.md) for the current run. Ea
 
 | 2026-11-29 | Hosted account and authenticated Groq checks | Two Supabase browser tests and one Groq browser test passed. The Mailpit test skipped on the hosted target. Hosted email verification and recovery remain open. |
 | 2026-11-29 | Session expiry and compact sign-in | A hosted session refreshed successfully after the stored deadline was expired. A revoked refresh led to sign-in and private API denial. Mobile sign-in stayed above the fold at 375 × 667 px. Keyboard and reduced-motion checks passed. |
+
+## Dashboard polish verification
+
+| Date | Check | Result |
+| --- | --- | --- |
+| 2026-11-29 | Lint, TypeScript, Vitest and production build | ESLint and TypeScript passed. All 34 Vitest tests passed and the optimized Next.js build completed. |
+| 2026-11-29 | Signed-in dashboard browser audit | Edge rendered the empty and populated dashboard at 1440, 768 and 390 px with fictional scans saved through the hosted app. Verified no horizontal overflow, filter reset, filtered pagination recovery, scan details, delete and cancel, keyboard menus, dark mode and Tamil. The selected axe A/AA checks found zero violations. The browser recorded no console or page errors on the final run. The disposable account was deleted. |
+| 2026-11-29 | Database policy verification | Existing database-policy and hosted email release checks retain their previous status. |
+
+## Editorial redesign verification
+
+| Date | Check | Result |
+| --- | --- | --- |
+| 2026-12-08 | Lint, TypeScript, Vitest and production build | Passed. All 34 Vitest tests passed and the optimized build generated 31 pages. |
+| 2026-12-08 | Browser regression and visual QA | 10 Playwright tests passed. The targeted Edge audit verified the desktop WebGL credential, the static mobile fallback, selected axe A/AA checks and a hosted private scan and save. Tamil mobile heading overflow was fixed and rechecked. |
+| 2026-12-08 | Hosted Supabase | Two tests passed for private access, moderation and shared rate limits. The local Mailpit test skipped on the hosted target. |
+| 2026-12-08 | Live Groq | Direct provider and structured-response probes passed. The application suite received a rule-based fallback during live testing. Full English and Tamil live verification is open. |

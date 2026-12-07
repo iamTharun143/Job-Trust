@@ -18,7 +18,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
 
   return (
     <Workspace staff={authorized}>
-      <PageIntro eyebrow="Staff workspace" title="Moderation" description="Review community reports and protect identifying details before publishing a summary." />
+      <PageIntro title="Moderation" description="Review community reports and protect identifying details before publishing a summary." />
       <LiveQueue client={account.client} status={parsedStatus.success ? parsedStatus.data : "pending"} page={parsedPage.success ? parsedPage.data : 1} />
     </Workspace>
   )

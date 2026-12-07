@@ -30,5 +30,8 @@ JobTrust's original source and documentation are licensed under the [MIT License
 | Inter | [SIL Open Font License 1.1](../../licenses/inter.txt) |
 | Manrope | [SIL Open Font License 1.1](../../licenses/manrope.txt) |
 | IBM Plex Mono | [SIL Open Font License 1.1](../../licenses/ibm-plex-mono.txt) |
+| DM Sans | [SIL Open Font License 1.1](../../licenses/dm-sans.txt) |
+| Instrument Serif | [SIL Open Font License 1.1](../../licenses/instrument-serif.txt) |
+| JetBrains Mono | [SIL Open Font License 1.1](../../licenses/jetbrains-mono.txt) |
 
 Other npm dependencies are resolved through [the lockfile](../../package-lock.json) and ship their own license terms.

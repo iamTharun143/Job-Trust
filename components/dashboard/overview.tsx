@@ -1,8 +1,8 @@
 import { getTranslations } from "@/lib/i18n/server"
 import Link from "next/link"
-import { ScanLine, SlidersHorizontal, UserRound } from "lucide-react"
+import { Activity, ArrowRight, ChevronDown, FileSearch, Files, MessageSquare, ScanLine, ShieldAlert, ShieldCheck, SlidersHorizontal, TriangleAlert, UserRound } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Notice, PageIntro } from "@/components/layout/page"
+import { Notice } from "@/components/layout/page"
 import { Pagination } from "@/components/layout/pagination"
 import { Workspace } from "@/components/layout/workspace"
 import { protectedAccount } from "@/lib/auth/server"
@@ -53,10 +53,10 @@ export async function DashboardOverview({ filters }: { filters: Filters }) {
   const high = totalFor(2)
   const veryHigh = totalFor(3)
   const stats = [
-    { label: "Saved scans", value: total.error ? null : total.count, tone: "neutral" },
-    { label: "High-risk scans", value: high === null || veryHigh === null ? null : high + veryHigh, tone: "danger" },
-    { label: "Moderate-risk scans", value: totalFor(1), tone: "warn" },
-    { label: "Low-risk scans", value: totalFor(0), tone: "good" },
+    { icon: Files, label: "Saved scans", value: total.error ? null : total.count, tone: "neutral" },
+    { icon: ShieldAlert, label: "High-risk scans", value: high === null || veryHigh === null ? null : high + veryHigh, tone: "danger" },
+    { icon: TriangleAlert, label: "Moderate-risk scans", value: totalFor(1), tone: "warn" },
+    { icon: ShieldCheck, label: "Low-risk scans", value: totalFor(0), tone: "good" },
   ]
   const buckets = new Map<string, number>()
   const findings = new Map<string, number>()
@@ -68,93 +68,130 @@ export async function DashboardOverview({ filters }: { filters: Filters }) {
   const activity = Array.from(buckets, ([day, scans]) => ({ day, scans })).sort((a, b) => a.day.localeCompare(b.day))
   const warnings = [...findings].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5)
 
+  const distribution = levels.map((level, index) => ({ level, value: totalFor(index) }))
+  const showRiskBar = Boolean(total.count) && !total.error && distribution.every(({ value }) => value !== null)
+    && distribution.reduce((sum, { value }) => sum + (value ?? 0), 0) === total.count
+  const hasFilters = Boolean(date || risk || sort !== "newest")
+  // PostgREST reports an out-of-range page even when the filtered query is valid.
+  const historyUnavailable = rows.error && rows.error.code !== "PGRST103"
+
   return (
     <Workspace horizontal staff={access.data?.role === "admin" || access.data?.role === "moderator"}>
-      <PageIntro eyebrow={t("My workspace")} title={t("Dashboard")} description={name ? t("Welcome, {name}").replace("{name}", () => name) : t("Keep track of your screening activity and reports.")} action={
-        <div className="flex flex-wrap items-center gap-2">
-          <details className="profile-menu">
-            <summary><UserRound size={16} aria-hidden />{t("Account")}</summary>
-            <div className="profile-menu-details">
-              {name && <strong>{name}</strong>}
-              <span>{user.email}</span>
-              <Link href="/settings#account">{t("Profile settings")}</Link>
-              <Link href="/settings#theme">{t("Theme preferences")}</Link>
-              <Link href="/settings#language">{t("Language preferences")}</Link>
-              <SignOutButton />
-            </div>
-          </details>
-          <Button asChild><Link href="/scan"><ScanLine aria-hidden />{t("New scan")}</Link></Button>
-        </div>
-      } />
-      <div className="grid min-w-0 gap-4">
+      <div className="dashboard-overview">
+        <header className="dashboard-heading">
+          <div>
+            <h1>{t("Dashboard")}</h1>
+            <p className="dashboard-greeting">{name ? t("Welcome, {name}").replace("{name}", () => name) : t("Keep track of your screening activity and reports.")}</p>
+          </div>
+          <div className="dashboard-header-actions">
+            <details className="profile-menu">
+              <summary><UserRound size={16} aria-hidden />{t("Account")}<ChevronDown size={14} aria-hidden /></summary>
+              <div className="profile-menu-details">
+                {name && <strong>{name}</strong>}
+                <span>{user.email}</span>
+                <Link href="/settings#account">{t("Profile settings")}</Link>
+                <Link href="/settings#theme">{t("Theme preferences")}</Link>
+                <Link href="/settings#language">{t("Language preferences")}</Link>
+                <SignOutButton />
+              </div>
+            </details>
+            <Button asChild><Link href="/scan"><ScanLine aria-hidden />{t("New scan")}</Link></Button>
+          </div>
+        </header>
+
         {pending && <Notice title={t("Scan ready to save")}><Link className="inline-link" href="/scan/result?resume=1">{t("Review and save your recent scan")}</Link></Notice>}
-        <dl className="dashboard-metrics">
-          {stats.map(({ label, value, tone }) => (
-            <div className="panel dashboard-metric" key={label} data-tone={tone}>
-              <dt>{t(label)}</dt><dd>{value ?? t("Unavailable")}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link className="inline-link w-fit text-sm" href="/dashboard/reports">{t("Submitted reports")} · {reports.error ? t("Unavailable") : reports.count ?? t("Unavailable")}</Link>
-        <div className="dashboard-analytics">
-          <section className="panel min-w-0 p-5">
-            <h2 className="text-lg font-bold">{t("Scan activity")}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t("Days with saved scans in your latest 100 records (UTC).")}</p>
-            {recent.error ? <p className="mt-5 text-sm">{t("Unavailable")}</p> : activity.length > 1 ? <ActivityChart points={activity} /> :
-              <p className="mt-5 text-sm text-muted-foreground">{activity.length === 1 ? activity[0].day + " · " + activity[0].scans + " " + t("Saved scans") : t("Save a scan to start tracking activity.")}</p>}
-          </section>
-          <section className="panel p-5">
-            <h2 className="text-lg font-bold">{t("Risk distribution")}</h2>
-            <dl className="mt-3 grid gap-2">
-              {levels.map((level, index) => {
-                const value = totalFor(index)
-                return <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1" key={level}>
-                  <dt><span className="badge" data-tone={tones[level]}>{t(riskLabels[level])}</span></dt>
-                  <dd className="font-mono text-sm">{value ?? "—"}</dd>
-                  {!!total.count && value !== null && <progress aria-hidden className="col-span-2 h-1.5 w-full accent-primary" max={total.count} value={value} />}
-                </div>
-              })}
-            </dl>
-          </section>
-        </div>
-        <section className="panel p-5">
-          <h2 className="text-lg font-bold">{t("Most frequent warning signs")}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{t("Based on your latest 100 saved scans.")}</p>
-          {recent.error ? <p className="mt-3 text-sm">{t("Unavailable")}</p> : warnings.length ? <ol className="mt-2 divide-y divide-border">
-            {warnings.map(([label, count]) => <li key={label} className="flex items-center justify-between gap-3 py-2 text-sm"><span>{t(label)}</span><strong className="font-mono">{count}</strong></li>)}
-          </ol> : <p className="mt-3 text-sm text-muted-foreground">{t("No warning signs to display yet.")}</p>}
+
+        <section className="panel dashboard-summary" aria-labelledby="dashboard-summary-heading">
+          <div className="dashboard-panel-heading">
+            <h2 id="dashboard-summary-heading">{t("Screening overview")}</h2>
+            <span>{t("All saved scans")}</span>
+          </div>
+          <dl className="dashboard-metrics">
+            {stats.map(({ icon: Icon, label, value, tone }) => (
+              <div className="dashboard-metric" key={label} data-tone={tone}>
+                <dt><Icon size={16} aria-hidden />{t(label)}</dt>
+                <dd data-unavailable={value === null}>{value ?? t("Unavailable")}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
-        <section id="scan-history" className="panel min-w-0 p-5">
-          <h2 className="text-lg font-bold">{t("Saved scans")}</h2>
-          <form action="/dashboard" className="history-filters">
-            <label className="form-label">{t("Scan date (UTC)")}<input type="date" name="date" defaultValue={date} className="form-control mt-1.5" /></label>
-            <label className="form-label">{t("Risk severity")}<select name="risk" defaultValue={risk} className="form-control mt-1.5">
-              <option value="">{t("All severities")}</option>
-              {levels.map(level => <option value={level} key={level}>{t(riskLabels[level])}</option>)}
-            </select></label>
-            <label className="form-label">{t("Sort by")}<select name="sort" defaultValue={sort} className="form-control mt-1.5">
-              <option value="newest">{t("Newest")}</option><option value="oldest">{t("Oldest")}</option><option value="score">{t("Highest score")}</option>
-            </select></label>
-            <Button variant="secondary" type="submit"><SlidersHorizontal aria-hidden />{t("Apply filter")}</Button>
-          </form>
-          {rows.error ? <Notice title={t("Saved scans are unavailable")}>{t("Try again in a moment.")}</Notice> : rows.data?.length ? (
-            <div className="scan-table-scroll" role="region" aria-label={t("Saved scans")} tabIndex={0}>
-              <table className="scan-table">
-                <thead><tr>{["Scan date (UTC)", "Risk index", "Risk severity", "Actions"].map(heading => <th key={heading} scope="col">{t(heading)}</th>)}</tr></thead>
-                <tbody>{rows.data.map(scan => <tr key={scan.id}>
-                  <td><time className="font-mono" dateTime={scan.created_at}>{scan.created_at.slice(0, 10)}</time></td>
-                  <td className="font-mono">{scan.score === null ? "—" : scan.score + " / 100"}</td>
-                  <td><span className="badge" data-tone={tones[scan.risk_level]}>{t(riskLabels[scan.risk_level])}</span></td>
-                  <td><div className="flex items-start gap-2">
-                    <Link className="inline-link py-2" href={"/dashboard/scans/" + scan.id}>{t("View details")}<span className="sr-only"> · {t(riskLabels[scan.risk_level])} · {scan.created_at}</span></Link>
+
+        <div className="dashboard-workbench">
+          <section id="scan-history" className="panel dashboard-history" aria-labelledby="scan-history-heading">
+            <div className="dashboard-panel-heading">
+              <h2 id="scan-history-heading">{t("Scan history")}</h2>
+              {rows.count !== null && !historyUnavailable && <span>{rows.count === 1 ? t("1 result") : t("{count} results").replace("{count}", String(rows.count))}</span>}
+            </div>
+            <form key={[date, risk, sort].join(":")} action="/dashboard#scan-history" className="history-filters">
+              <label className="form-label">{t("Scan date (UTC)")}<input type="date" name="date" defaultValue={date} className="form-control mt-1.5" /></label>
+              <label className="form-label">{t("Risk severity")}<select name="risk" defaultValue={risk} className="form-control mt-1.5">
+                <option value="">{t("All severities")}</option>
+                {levels.map(level => <option value={level} key={level}>{t(riskLabels[level])}</option>)}
+              </select></label>
+              <label className="form-label">{t("Sort by")}<select name="sort" defaultValue={sort} className="form-control mt-1.5">
+                <option value="newest">{t("Newest")}</option><option value="oldest">{t("Oldest")}</option><option value="score">{t("Highest score")}</option>
+              </select></label>
+              <div className="dashboard-filter-actions">
+                <Button variant="secondary" type="submit"><SlidersHorizontal aria-hidden />{t("Apply filter")}</Button>
+                {hasFilters && <Link className="inline-link text-sm" href="/dashboard#scan-history">{t("Clear filters")}</Link>}
+              </div>
+            </form>
+            {historyUnavailable ? <div className="dashboard-history-content"><Notice title={t("Saved scans are unavailable")}>{t("Try again in a moment.")}</Notice></div> : rows.data?.length ? (
+              <table className="scan-table" role="table" aria-labelledby="scan-history-heading">
+                <thead role="rowgroup"><tr role="row">{["Scan date (UTC)", "Risk index", "Risk severity", "Actions"].map(heading => <th key={heading} scope="col" role="columnheader">{t(heading)}</th>)}</tr></thead>
+                <tbody role="rowgroup">{rows.data.map(scan => <tr key={scan.id} role="row">
+                  <td role="cell"><span className="dashboard-cell-label" aria-hidden>{t("Scan date (UTC)")}</span><time className="font-mono" dateTime={scan.created_at}>{scan.created_at.slice(0, 10)}</time></td>
+                  <td role="cell"><span className="dashboard-cell-label" aria-hidden>{t("Risk index")}</span><span className="font-mono">{scan.score === null ? "—" : scan.score + " / 100"}</span></td>
+                  <td role="cell"><span className="dashboard-cell-label" aria-hidden>{t("Risk severity")}</span><span className="badge" data-tone={tones[scan.risk_level]}>{t(riskLabels[scan.risk_level])}</span></td>
+                  <td role="cell" className="dashboard-row-actions">
+                    <Link className="inline-link" href={"/dashboard/scans/" + scan.id}>{t("View details")}<span className="sr-only"> · {t(riskLabels[scan.risk_level])} · {scan.created_at}</span><ArrowRight size={14} aria-hidden /></Link>
                     <SavedScanControls id={scan.id} />
-                  </div></td>
+                  </td>
                 </tr>)}</tbody>
               </table>
-            </div>
-          ) : <p className="mt-4 text-sm text-muted-foreground">{t(date || risk || page > 1 ? "There are no scans on this page." : "Review a scan and choose Save redacted scan to start your private history.")}</p>}
-          {!rows.error && <Pagination page={page} total={rows.count ?? 0} size={PAGE_SIZE} path="/dashboard" filter={{ date, risk, sort }} label={t("Saved scan pages")} />}
-        </section>
+            ) : (
+              <div className="dashboard-history-empty">
+                <span className="icon-tile"><FileSearch aria-hidden /></span>
+                <h3>{t(hasFilters || page > 1 ? "There are no scans on this page." : "No saved scans yet")}</h3>
+                {!hasFilters && page === 1 && <p>{t("Review a scan and choose Save redacted scan to start your private history.")}</p>}
+              </div>
+            )}
+            {!historyUnavailable && (page > 1 || (rows.count ?? 0) > PAGE_SIZE) && <div className="dashboard-history-content"><Pagination page={page} total={rows.count ?? 0} size={PAGE_SIZE} path="/dashboard" fragment="scan-history" filter={{ date, risk, sort }} label={t("Saved scan pages")} /></div>}
+          </section>
+
+          <div className="dashboard-insights">
+            <section className="panel dashboard-insight">
+              <h2>{t("Risk distribution")}</h2>
+              {showRiskBar && <div className="dashboard-risk-bar" aria-hidden>
+                {distribution.map(({ level, value }) => value ? <span key={level} data-level={level} style={{ flexGrow: value }} /> : null)}
+              </div>}
+              <dl className="dashboard-risk-list">
+                {distribution.map(({ level, value }) => (
+                  <div key={level}><dt><span data-level={level} />{t(riskLabels[level])}</dt><dd>{value ?? t("Unavailable")}</dd></div>
+                ))}
+              </dl>
+            </section>
+            <section className="panel dashboard-insight">
+              <h2>{t("Most frequent warning signs")}</h2>
+              <p>{t("Based on your latest 100 saved scans.")}</p>
+              {recent.error ? <p>{t("Unavailable")}</p> : warnings.length ? <ol className="dashboard-warning-list">
+                {warnings.map(([label, count]) => <li key={label}><span>{t(label)}</span><strong>{count}</strong></li>)}
+              </ol> : <p>{t("No warning signs to display yet.")}</p>}
+            </section>
+            <Link className="panel dashboard-reports-link" href="/dashboard/reports">
+              <MessageSquare size={16} aria-hidden />
+              <span>{t("Submitted reports")}</span>
+              <strong>{reports.error ? t("Unavailable") : reports.count ?? t("Unavailable")}</strong>
+              <ArrowRight size={16} aria-hidden />
+            </Link>
+          </div>
+          <section className="panel dashboard-insight dashboard-activity">
+            <h2><Activity size={17} aria-hidden />{t("Scan activity")}</h2>
+            <p>{t("Days with saved scans in your latest 100 records (UTC).")}</p>
+            {recent.error ? <p>{t("Unavailable")}</p> : activity.length ? <ActivityChart points={activity} /> :
+              <p>{t("Save a scan to start tracking activity.")}</p>}
+          </section>
+        </div>
       </div>
     </Workspace>
   )

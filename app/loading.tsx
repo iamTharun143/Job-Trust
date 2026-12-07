@@ -1,9 +1,12 @@
-export default function Loading() {
+import { getTranslations } from "@/lib/i18n/server"
+
+export default async function Loading() {
+  const t = await getTranslations()
   return (
-    <div className="container-page page-shell" role="status" aria-label="Loading page">
-      <div className="h-10 w-52 animate-pulse rounded-lg bg-muted" />
-      <div className="mt-4 h-5 w-full max-w-md animate-pulse rounded-lg bg-muted" />
-      <div className="panel mt-8 min-h-56 animate-pulse" />
+    <div className="container-page page-shell editorial-skeleton" role="status" aria-label={t("Loading page")}>
+      <div className="skeleton-title" />
+      <div className="skeleton-copy" />
+      <div className="skeleton-sheet" />
     </div>
   )
 }

@@ -27,7 +27,7 @@ function WorkspaceLinks({ drawer = false, staff, horizontal }: { drawer?: boolea
   const pathname = usePathname()
   const navigation = horizontal ? [{ heading: "My workspace", links: [
     { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-    { href: "/scan", label: "New scan", icon: ScanLine },
+    ...(drawer ? [{ href: "/scan", label: "New scan", icon: ScanLine }] : []),
     { href: "/verify", label: "Company verification", icon: Building2 },
     { href: "/recruiter", label: "Recruiter checker", icon: MailCheck },
     { href: "/dashboard#scan-history", label: "Scan history", icon: LayoutDashboard },

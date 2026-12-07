@@ -9,7 +9,7 @@ export async function VerificationPage({ recruiter = false }: { recruiter?: bool
   const Icon = recruiter ? MailCheck : Building2
   return (
     <div className="container-page page-shell">
-      <PageIntro eyebrow={t("Domain evidence")}
+      <PageIntro
         title={t(recruiter ? "Recruiter checker" : "Company verification")}
         description={t(recruiter ? "Compare the recruiter’s email domain with a company website you found independently." : "Look up the public DNS records for a claimed company website.")} />
       <div className="tool-layout">

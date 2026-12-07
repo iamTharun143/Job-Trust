@@ -1,4 +1,11 @@
 const messages = {
+  "Screening overview": "ஆய்வுகளின் கண்ணோட்டம்",
+  "All saved scans": "சேமித்த அனைத்து ஆய்வுகள்",
+  "{count} saved scans": "{count} சேமித்த ஆய்வுகள்",
+  "1 result": "1 முடிவு",
+  "{count} results": "{count} முடிவுகள்",
+  "Clear filters": "வடிகட்டிகளை நீக்கவும்",
+  "No saved scans yet": "இன்னும் ஆய்வுகள் சேமிக்கப்படவில்லை",
   "Hide workspace navigation": "பணியிட வழிசெலுத்தலை மறைக்கவும்",
   "Show workspace navigation": "பணியிட வழிசெலுத்தலைக் காட்டவும்",
   "Keep track of your screening activity and reports.": "உங்கள் ஆய்வுகளையும் புகார்களையும் கண்காணிக்கவும்.",
